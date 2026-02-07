@@ -1,5 +1,5 @@
 
-resource "kubernetes_namespace" "karpenter" {
+resource "kubernetes_namespace_v1" "karpenter" {
   metadata {
     name = "karpenter"
   }
@@ -33,7 +33,7 @@ resource "kubectl_manifest" "karpenter_sg_policy" {
 
 resource "helm_release" "karpenter_crd" {
   name      = "karpenter-crd"
-  namespace = kubernetes_namespace.karpenter.metadata[0].name
+  namespace = kubernetes_namespace_v1.karpenter.metadata[0].name
 
   repository = "oci://public.ecr.aws/karpenter"
   chart      = "karpenter-crd"
@@ -42,7 +42,7 @@ resource "helm_release" "karpenter_crd" {
 
 resource "helm_release" "karpenter" {
   name      = "karpenter"
-  namespace = kubernetes_namespace.karpenter.metadata[0].name
+  namespace = kubernetes_namespace_v1.karpenter.metadata[0].name
 
   repository = "oci://public.ecr.aws/karpenter"
   chart      = "karpenter"

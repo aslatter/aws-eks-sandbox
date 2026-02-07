@@ -163,6 +163,6 @@ locals {
 
 // register cluster oidc endpoint with IAM
 resource "aws_iam_openid_connect_provider" "eks_irsa" {
-  url             = local.eks_oidc_issuer
-  client_id_list  = ["sts.amazonaws.com"]
+  url            = local.eks_oidc_issuer
+  client_id_list = ["sts.amazonaws.com"]
 }

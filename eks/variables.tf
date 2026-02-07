@@ -31,12 +31,7 @@ variable "aws_account_id" {
 
 variable "eks_k8s_version" {
   type    = string
-  default = "1.34"
-}
-
-variable "eks_csi_addon_version" {
-  type    = string
-  default = "v1.35.0-eksbuild.1"
+  default = "1.35"
 }
 
 variable "cluster_az_count" {

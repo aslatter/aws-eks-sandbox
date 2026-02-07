@@ -1,5 +1,5 @@
 
-resource "kubernetes_namespace" "gateway_controller" {
+resource "kubernetes_namespace_v1" "gateway_controller" {
   metadata {
     name = "gateway-controller"
     labels = {
@@ -17,7 +17,7 @@ resource "kubernetes_namespace" "gateway_controller" {
 // file containing the CRDs, but something was truncating the file.
 resource "helm_release" "gateway_controller" {
   name      = "envoy-gateway"
-  namespace = kubernetes_namespace.gateway_controller.metadata[0].name
+  namespace = kubernetes_namespace_v1.gateway_controller.metadata[0].name
 
   repository = "oci://docker.io/envoyproxy"
   chart      = "gateway-helm"
@@ -121,7 +121,7 @@ resource "kubectl_manifest" "gateway_controller_http_tgb" {
     kind : "TargetGroupBinding"
     metadata : {
       name : "gateway-controller-http"
-      namespace : kubernetes_namespace.gateway_controller.metadata[0].name
+      namespace : kubernetes_namespace_v1.gateway_controller.metadata[0].name
     }
     spec : jsondecode(null_resource.gateway_controller_http_tgb.triggers.spec)
   })

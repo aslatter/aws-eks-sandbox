@@ -3,6 +3,14 @@ terraform {
   required_version = ">= 0.13"
 
   required_providers {
+    helm = {
+      source  = "hashicorp/helm"
+      version = ">= 3.1.1"
+    }
+    kubernetes = {
+      source  = "hashicorp/kubernetes"
+      version = ">= 3.0.1"
+    }
     kubectl = {
       source  = "alekc/kubectl"
       version = ">= 2.0.0"
@@ -77,11 +85,11 @@ provider "kubectl" {
 
 // wire helm up the same way we would k8s
 provider "helm" {
-  kubernetes {
+  kubernetes = {
     host                   = local.cluster_endpoint
     cluster_ca_certificate = base64decode(local.cluster_ca_certificate)
 
-    exec {
+    exec = {
       api_version = "client.authentication.k8s.io/v1beta1"
       command     = "aws"
       args        = local.aws_cli_args
