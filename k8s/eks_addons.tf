@@ -16,9 +16,25 @@ resource "aws_eks_addon" "csi" {
   })
 
   depends_on = [
-    // internally, AWS applies a helm-chart with a deployment
-    // and waits for it to become ready, which can't happen
-    // until after we have nodes so we may as well wait for that.
+    kubectl_manifest.karpenter_node_pool,
+  ]
+}
+
+data "aws_eks_addon_version" "metrics-server" {
+  addon_name         = "metrics-server"
+  kubernetes_version = local.cluster_version
+}
+
+resource "aws_eks_addon" "metrics-server" {
+  cluster_name  = local.cluster_name
+  addon_name    = "metrics-server"
+  addon_version = data.aws_eks_addon_version.metrics-server.version
+
+  configuration_values = jsonencode({
+    containerPort : 4443
+  })
+
+  depends_on = [
     kubectl_manifest.karpenter_node_pool,
   ]
 }
