@@ -1,4 +1,8 @@
 
+variable "aws_account_id" {
+  type = string
+}
+
 variable "assume_role" {
   type        = string
   description = "IAM role to assume when calling AWS APIs"

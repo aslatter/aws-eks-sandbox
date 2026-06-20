@@ -57,6 +57,18 @@ locals {
   ]
 }
 
+provider "aws" {
+  region              = local.aws_region
+  allowed_account_ids = [var.aws_account_id]
+  assume_role {
+    role_arn     = var.assume_role
+    session_name = "deploy"
+  }
+  default_tags {
+    tags = local.default_tags
+  }
+}
+
 // configure kubernetes provider to talk to newly created cluster.
 // this requires the aws cli be installed.
 provider "kubernetes" {
