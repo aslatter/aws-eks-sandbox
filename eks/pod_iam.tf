@@ -34,7 +34,12 @@ locals {
       // https://github.com/aws/containers-roadmap/issues/2274
       useLegacyIRSA : true
       policyArns : {
-        karpenter : aws_iam_policy.karpenter.arn
+        karpenter-node-lifecycle : aws_iam_policy.karpenter-node-lifecycle.arn
+        karpenter-iam-integration : aws_iam_policy.karpenter-iam-integration.arn
+        karpenter-eks-integration : aws_iam_policy.karpenter-eks-integration.arn
+        karpenter-interruption : aws_iam_policy.karpenter-interruption.arn
+        karpenter-zonal-shift : aws_iam_policy.karpenter-zonal-shift.arn
+        karpenter-resource-discovery : aws_iam_policy.karpenter-resource-discovery.arn
       }
     }
   }

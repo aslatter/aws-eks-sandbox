@@ -11,16 +11,17 @@ variable "assume_role" {
 # https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases
 variable "lb_controller_chart_version" {
   type    = string
-  default = "3.0.0"
+  default = "3.5.0"
 }
 
 # https://github.com/envoyproxy/gateway/releases
 variable "envoy_gateway_chart_version" {
   type    = string
-  default = "1.7.0"
+  default = "1.9.1"
 }
 
+# https://github.com/aws/karpenter-provider-aws/releases
 variable "karpenter_chart_version" {
   type    = string
-  default = "1.9.0"
+  default = "1.14.1"
 }
