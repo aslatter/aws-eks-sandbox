@@ -31,7 +31,7 @@ variable "aws_account_id" {
 
 variable "eks_k8s_version" {
   type    = string
-  default = "1.36"
+  default = "1.37"
 }
 
 variable "cluster_az_count" {
