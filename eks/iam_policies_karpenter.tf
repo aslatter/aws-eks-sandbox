@@ -183,6 +183,7 @@ data "aws_iam_policy_document" "karpenter-node-lifecycle" {
     ]
     actions = [
       "ec2:TerminateInstances",
+      "ec2:RebootInstances",
       "ec2:DeleteLaunchTemplate"
     ]
     condition {
@@ -276,27 +277,27 @@ data "aws_iam_policy_document" "karpenter-resource-discovery" {
     # I don't think I care?
   }
   statement {
-    sid = "AllowSSMReadActions"
-    effect = "Allow"
+    sid       = "AllowSSMReadActions"
+    effect    = "Allow"
     resources = ["arn:${data.aws_partition.current.partition}:ssm:${var.region}::parameter/aws/service/*"]
-    actions = ["ssm:GetParameter"]
+    actions   = ["ssm:GetParameter"]
   }
   statement {
-    sid = "AllowPricingReadActions"
-    effect = "Allow"
+    sid       = "AllowPricingReadActions"
+    effect    = "Allow"
     resources = ["*"]
-    actions = ["pricing:GetProducts"]
+    actions   = ["pricing:GetProducts"]
   }
   statement {
-    sid = "AllowUnscopedInstanceProfileListAction"
-    effect = "Allow"
+    sid       = "AllowUnscopedInstanceProfileListAction"
+    effect    = "Allow"
     resources = ["*"]
-    actions = ["iam:ListInstanceProfiles"]
+    actions   = ["iam:ListInstanceProfiles"]
   }
   statement {
-    sid = "AllowInstanceProfileReadActions"
-    effect = "Allow"
+    sid       = "AllowInstanceProfileReadActions"
+    effect    = "Allow"
     resources = ["arn:${data.aws_partition.current.partition}:iam::${var.aws_account_id}:instance-profile/*"]
-    actions = ["iam:GetInstanceProfile"]
+    actions   = ["iam:GetInstanceProfile"]
   }
 }
